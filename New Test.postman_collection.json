@@ -1,0 +1,143 @@
+{
+	"info": {
+		"_postman_id": "e124207c-a610-435a-9531-d30d368a2ef6",
+		"name": "New Test",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "40013221",
+		"_collection_link": "https://backend-team-4525.postman.co/workspace/Backend-Team-Workspace~342b7d89-9355-4323-82ee-e69bdf50d2d0/collection/40013221-e124207c-a610-435a-9531-d30d368a2ef6?action=share&source=collection_link&creator=40013221"
+	},
+	"item": [
+		{
+			"name": "http://51.20.115.76:7080/preupload",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// ✅ Check if the status code is 200 (OK)\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// ✅ Check for general server errors (status < 400)\r",
+							"pm.test(\"No server error (status < 400)\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.below(400);\r",
+							"});\r",
+							"\r",
+							"// ✅ Check if response is valid JSON\r",
+							"pm.test(\"Response is valid JSON\", function () {\r",
+							"    pm.response.to.be.json;\r",
+							"});\r",
+							"\r",
+							"// ✅ Log and parse JSON safely\r",
+							"let jsonData = {};\r",
+							"try {\r",
+							"    jsonData = pm.response.json();\r",
+							"    console.log(\"Response JSON:\", jsonData);\r",
+							"} catch (e) {\r",
+							"    console.error(\"Invalid JSON response\");\r",
+							"}\r",
+							"\r",
+							"// ✅ Check for 'message' field, not 'success'\r",
+							"pm.test(\"Response contains 'message' key\", function () {\r",
+							"    pm.expect(jsonData).to.have.property(\"message\");\r",
+							"});\r",
+							"\r",
+							"// ✅ Optional: Check 'status' if present\r",
+							"if (jsonData.status) {\r",
+							"    pm.test(\"Status is 'success'\", function () {\r",
+							"        pm.expect(jsonData.status.toLowerCase()).to.eql(\"success\");\r",
+							"    });\r",
+							"}\r",
+							"\r",
+							"// ✅ Response time thresholds\r",
+							"pm.test(\"Response time is under 2500ms or 1.5 sec  (Best)\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(1500);\r",
+							"});\r",
+							"\r",
+
+							"// ✅ Response time thresholds\r",
+							"pm.test(\"Response time is under 2500ms or 2.5 sec  (Best)\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(2500);\r",
+							"});\r",
+							"\r",
+
+							
+
+							"// ✅ Response time thresholds\r",
+							"pm.test(\"Response time is under 5000ms or 5 sec  (Best)\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(5000);\r",
+							"});\r",
+							"\r",
+
+							"// ✅ Response time thresholds\r",
+							"pm.test(\"Response time is under 10000ms or 10 sec  (acceptable)\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(10000);\r",
+							"});\r",
+							"\r",
+
+							"// ✅ Response time thresholds\r",
+							"pm.test(\"Response time is under 15000ms or 15 sec  (acceptable)\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(15000);\r",
+							"});\r",
+							"\r",
+
+							"// ✅ Response time thresholds\r",
+							"pm.test(\"Response time is under 25000ms or 25 sec  (acceptable)\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(25000);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response time is under 30000ms or 30 Sec (ideal)\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(30000);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response time is under 60000ms or 1 min (ideal)\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(60000);\r",
+							"});\r",
+							"\r",
+							"//  Rate limiting check — only enable this when testing that case\r",
+							"// pm.test(\"Rate limiting is enforced\", function () {\r",
+							"//     pm.expect(pm.response.code).to.eql(429);\r",
+							"// });\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": "/C:/Users/Thedr/Desktop/Project/files/test_30mb.zip"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://51.20.115.76:7080/preupload",
+					"protocol": "http",
+					"host": [
+						"51",
+						"20",
+						"115",
+						"76"
+					],
+					"port": "7080",
+					"path": [
+						"preupload"
+					]
+				},
+				"description": "New Test"
+			},
+			"response": []
+		}
+	]
+}
+// // javac -cp "lib/*" bankDashboard.java
+// j//java -cp "lib/*" bankDashboard
